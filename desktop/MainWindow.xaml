@@ -6,7 +6,7 @@
     xmlns:local="clr-namespace:CalcBench.Desktop"
     mc:Ignorable="d"
     Title="PMGate Quantix" Style="{StaticResource ProductWindow}"
-    Width="1120" Height="780" MinWidth="820" MinHeight="620" PreviewKeyDown="FocusStatusOnF6">
+    Width="1120" Height="780" MinWidth="640" MinHeight="450" PreviewKeyDown="FocusStatusOnF6">
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Help" Executed="ShowHelp"/>
     </Window.CommandBindings>
@@ -24,62 +24,66 @@
                 </StackPanel>
             </DockPanel>
         </Border>
-        <DockPanel Margin="24,18,24,18">
-            <Border DockPanel.Dock="Bottom" Style="{StaticResource StatusStrip}">
-                <TextBlock x:Name="Status" Style="{StaticResource SupportText}" Focusable="True" Text="Loading calculation methods…"
-                    AutomationProperties.LiveSetting="Polite"/>
-            </Border>
-            <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="12,7" Margin="0,0,0,14">
-                <WrapPanel x:Name="Actions" IsEnabled="False">
-                    <Button Content="_Import request" Click="ImportRequest"/>
-                    <Button Content="_Open and verify record" Click="OpenRecord"/>
-                    <Button x:Name="SaveButton" Content="_Save record" Click="SaveRecord" IsEnabled="False"/>
-                </WrapPanel>
-            </Border>
-            <Grid x:Name="Workspace" IsEnabled="False">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="5*"/>
-                    <ColumnDefinition Width="16"/>
-                    <ColumnDefinition Width="6*"/>
-                </Grid.ColumnDefinitions>
-                <Border Style="{StaticResource Card}">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <StackPanel Margin="0,0,12,0">
-                            <Label Content="_Method" Target="{Binding ElementName=MethodPicker}"/>
-                            <ComboBox x:Name="MethodPicker" SelectionChanged="ChangeMethod"
-                                AutomationProperties.Name="Calculation method"/>
-                            <StackPanel x:Name="Fields" Margin="0,8,0,12"/>
-                            <WrapPanel>
-                                <Button Style="{StaticResource PrimaryButton}" Content="_Calculate" Click="Calculate"/>
-                                <Button Content="E_xport request…" Click="ExportRequest"/>
-                            </WrapPanel>
-                        </StackPanel>
-                    </ScrollViewer>
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource StatusStrip}" Margin="24,12,24,18">
+            <TextBlock x:Name="Status" Style="{StaticResource SupportText}" Focusable="True" Text="Loading calculation methods…"
+                AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+        <ScrollViewer x:Name="WorkspaceScroll" Margin="24,18,24,0"
+                      Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      AutomationProperties.Name="Quantix workspace">
+            <DockPanel Height="{Binding ViewportHeight, ElementName=WorkspaceScroll}" MinHeight="370">
+                <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="12,7" Margin="0,0,0,14">
+                    <WrapPanel x:Name="Actions" IsEnabled="False">
+                        <Button Content="_Import request" Click="ImportRequest"/>
+                        <Button Content="_Open and verify record" Click="OpenRecord"/>
+                        <Button x:Name="SaveButton" Content="_Save record" Click="SaveRecord" IsEnabled="False"/>
+                    </WrapPanel>
                 </Border>
-                <Border Grid.Column="2" Style="{StaticResource Card}">
-                    <DockPanel>
-                        <TextBlock x:Name="ResultState" DockPanel.Dock="Top" Style="{StaticResource SupportText}"
-                            AutomationProperties.LiveSetting="Polite"/>
-                        <Grid>
-                            <TextBox x:Name="Result" Style="{StaticResource Document}" IsReadOnly="True" TextWrapping="Wrap"
-                                AutomationProperties.Name="Calculation result and provenance"/>
-                            <TextBlock Text="Calculate or open a saved record to see its result and provenance."
-                                Margin="13" VerticalAlignment="Top" IsHitTestVisible="False">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock" BasedOn="{StaticResource SupportText}">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Text, ElementName=Result}" Value="">
-                                                <Setter Property="Visibility" Value="Visible"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </Grid>
-                    </DockPanel>
-                </Border>
-            </Grid>
-        </DockPanel>
+                <Grid x:Name="Workspace" IsEnabled="False">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="5*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="6*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="0,0,12,0">
+                                <Label Content="_Method" Target="{Binding ElementName=MethodPicker}"/>
+                                <ComboBox x:Name="MethodPicker" SelectionChanged="ChangeMethod"
+                                    AutomationProperties.Name="Calculation method"/>
+                                <StackPanel x:Name="Fields" Margin="0,8,0,12"/>
+                                <WrapPanel>
+                                    <Button Style="{StaticResource PrimaryButton}" Content="_Calculate" Click="Calculate"/>
+                                    <Button Content="E_xport request…" Click="ExportRequest"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock x:Name="ResultState" DockPanel.Dock="Top" Style="{StaticResource SupportText}"
+                                AutomationProperties.LiveSetting="Polite"/>
+                            <Grid>
+                                <TextBox x:Name="Result" Style="{StaticResource Document}" IsReadOnly="True" TextWrapping="Wrap"
+                                    AutomationProperties.Name="Calculation result and provenance"/>
+                                <TextBlock Text="Calculate or open a saved record to see its result and provenance."
+                                    Margin="13" VerticalAlignment="Top" IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource SupportText}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, ElementName=Result}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </DockPanel>
+        </ScrollViewer>
     </DockPanel>
 </Window>
