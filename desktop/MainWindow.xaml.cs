@@ -16,6 +16,12 @@ public partial class MainWindow : Window
     private void ShowHelp(object sender, ExecutedRoutedEventArgs e) =>
         new HelpWindow { Owner = this }.ShowDialog();
 
+    private void FocusStatusOnF6(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F6 && Keyboard.Modifiers == ModifierKeys.None)
+            e.Handled = Status.Focus();
+    }
+
     private readonly Dictionary<string, Control> editors = new();
     private readonly Dictionary<string, Dictionary<string, string>> methodInputs = new();
     private string schema = "";
