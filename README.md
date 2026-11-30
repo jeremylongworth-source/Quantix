@@ -17,6 +17,10 @@ dotnet publish desktop/CalcBench.Desktop.csproj -c Release --self-contained fals
 
 Keep the files in the published folder together.
 
+Use **Help (F1)** in the desktop app for an offline quick start. The
+[Quantix wiki](https://github.com/jeremylongworth-source/Quantix/wiki) covers
+additional workflows and command-line examples.
+
 ## Try the included example
 
 1. Choose **Import request** and select [the unit conversion request](examples/unit-conversion.json).

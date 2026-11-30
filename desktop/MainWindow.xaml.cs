@@ -13,6 +13,9 @@ namespace CalcBench.Desktop;
 
 public partial class MainWindow : Window
 {
+    private void ShowHelp(object sender, ExecutedRoutedEventArgs e) =>
+        new HelpWindow { Owner = this }.ShowDialog();
+
     private readonly Dictionary<string, Control> editors = new();
     private readonly Dictionary<string, Dictionary<string, string>> methodInputs = new();
     private string schema = "";
