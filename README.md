@@ -2,13 +2,19 @@
 
 Run reproducible calculations and save records that can be replayed. Each record includes exact fractions, display values, and method provenance.
 
-## Build and launch on Windows
+## Run from a Windows ZIP
 
-Use the .NET 10 SDK to build. To run the desktop app, install the .NET 10
-Desktop Runtime and Python 3.11 or later. Set `CALCBENCH_PYTHON` to the full path
-of the Python executable if it is outside your PATH.
+If you received a Windows ZIP, choose **Extract All** and keep the files
+together. Open the extracted folder and launch **CalcBench.Desktop.exe**.
+Follow `Start here.txt` for setup. The app uses Python 3.11 or later.
+ZIPs that omit the .NET runtime require the .NET 10 Desktop Runtime.
 
-From the repository root, run:
+## Build from source
+
+Use the .NET 10 SDK to build. The folder produced by these commands uses
+the .NET 10 Desktop Runtime and Python 3.11 or later.
+
+Run these commands from the repository root.
 
 ```powershell
 dotnet publish desktop/CalcBench.Desktop.csproj -c Release --self-contained false
@@ -17,15 +23,19 @@ dotnet publish desktop/CalcBench.Desktop.csproj -c Release --self-contained fals
 
 Keep the files in the published folder together.
 
-Use **Help (F1)** for an offline quick start. Select **Load example** to open
-the bundled files. Use **Check setup** to diagnose Python or **Choose Python…**
-to select an installed interpreter. The
-[Quantix wiki](https://github.com/jeremylongworth-source/Quantix/wiki) covers
-additional workflows and command-line examples.
+## Help and examples
+
+Press **F1** to open Help. **Load example** opens the bundled sample.
+Use **Check setup** to check Python or **Choose Python…** to select an
+installed interpreter. Press **F6** to focus the latest status message.
+
+[Setup and troubleshooting](https://github.com/jeremylongworth-source/Quantix/wiki/Getting-Started) ·
+[Common use cases](https://github.com/jeremylongworth-source/Quantix/wiki/Common-Use-Cases) ·
+[Keyboard and accessibility](https://github.com/jeremylongworth-source/Quantix/wiki/Keyboard-and-Accessibility)
 
 ## Try the included example
 
-1. Choose **Import request** and select [the unit conversion request](examples/unit-conversion.json).
+1. In **Help (F1)**, choose **Load example**. You can also browse for [the unit conversion request](examples/unit-conversion.json) using **Import request**.
 2. Confirm the result is **2000 g**, with an exact value of **2000/1**.
 3. Choose **Save record**, then **Open and verify record** to replay the saved calculation.
 
