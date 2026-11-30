@@ -25,7 +25,7 @@ public partial class MainWindow : Window
 
         if (MethodPicker.ItemsSource is null)
         {
-            Announce("Check the Python setup and restart Quantix before loading the example.");
+            Announce("Open Help and choose Check setup. Restart Quantix after fixing setup.");
             Status.Focus();
             return;
         }
