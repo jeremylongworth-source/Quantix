@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.2.0",
+  "method": "units.convert",
+  "method_version": "1.0.0-draft",
+  "inputs": {
+    "from": "kg",
+    "to": "g",
+    "value": "2"
+  }
+}
