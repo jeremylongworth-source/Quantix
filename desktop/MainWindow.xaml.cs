@@ -15,22 +15,22 @@ public partial class MainWindow : Window
 {
     private async void ShowHelp(object sender, ExecutedRoutedEventArgs e)
     {
-        if (new HelpWindow { Owner = this }.ShowDialog() != true) return;
+        var help = new HelpWindow(canChangePython: !operationRunning) { Owner = this };
+        var loadExample = help.ShowDialog() == true;
         if (operationRunning)
         {
-            Announce("Wait for the current operation to finish before loading the example.");
-            Status.Focus();
+            if (loadExample)
+            {
+                Announce("Wait for the current operation to finish before loading the example.");
+                Status.Focus();
+            }
             return;
         }
 
-        if (MethodPicker.ItemsSource is null)
-        {
-            Announce("Open Help and choose Check setup. Restart Quantix after fixing setup.");
-            Status.Focus();
-            return;
-        }
-
-        await LoadJson(HelpWindow.ExamplePath, verify: false);
+        if (MethodPicker.ItemsSource is null && (help.PythonChanged || loadExample))
+            await LoadMethods();
+        if (loadExample && MethodPicker.ItemsSource is not null)
+            await LoadJson(HelpWindow.ExamplePath, verify: false);
     }
 
     private void FocusStatusOnF6(object sender, KeyEventArgs e)
@@ -62,20 +62,22 @@ public partial class MainWindow : Window
             new SelectionChangedEventHandler((_, _) => QueueResultStateUpdate()));
         Loaded += async (_, _) =>
         {
-            await Execute(async () =>
-            {
-                var catalog = await Engine.Run("methods");
-                schema = catalog.GetProperty("schema_version").GetString()!;
-                var methods = catalog.GetProperty("methods").EnumerateArray()
-                    .Select(entry => new Method(entry.GetProperty("method").GetString()!, entry)).ToArray();
-                MethodPicker.ItemsSource = methods;
-                MethodPicker.SelectedItem = methods.FirstOrDefault(method => method.Id == "units.convert")
-                    ?? methods.FirstOrDefault();
-                Announce("Select a calculation method and enter its inputs.");
-            });
+            await LoadMethods();
             MethodPicker.Focus();
         };
     }
+
+    private Task LoadMethods() => Execute(async () =>
+    {
+        var catalog = await Engine.Run("methods");
+        schema = catalog.GetProperty("schema_version").GetString()!;
+        var methods = catalog.GetProperty("methods").EnumerateArray()
+            .Select(entry => new Method(entry.GetProperty("method").GetString()!, entry)).ToArray();
+        MethodPicker.ItemsSource = methods;
+        MethodPicker.SelectedItem = methods.FirstOrDefault(method => method.Id == "units.convert")
+            ?? methods.FirstOrDefault();
+        Announce("Select a calculation method and enter its inputs.");
+    });
 
     private void ChangeMethod(object sender, SelectionChangedEventArgs e)
     {

@@ -18,7 +18,8 @@ dotnet publish desktop/CalcBench.Desktop.csproj -c Release --self-contained fals
 Keep the files in the published folder together.
 
 Use **Help (F1)** for an offline quick start. Select **Load example** to open
-the bundled files, or **Check setup** to check Python and the bundled engine. The
+the bundled files. Use **Check setup** to diagnose Python or **Choose Python…**
+to select an installed interpreter. The
 [Quantix wiki](https://github.com/jeremylongworth-source/Quantix/wiki) covers
 additional workflows and command-line examples.
 

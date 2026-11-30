@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
-using System.Windows.Controls;
+using Microsoft.Win32;
 
 namespace CalcBench.Desktop;
 
@@ -12,7 +12,16 @@ public partial class HelpWindow : Window
 
     internal static string ExamplePath { get; } = Path.Combine(AppContext.BaseDirectory, "examples", "unit-conversion.json");
 
-    public HelpWindow() => InitializeComponent();
+    private readonly bool canChangePython;
+
+    public HelpWindow(bool canChangePython)
+    {
+        this.canChangePython = canChangePython;
+        InitializeComponent();
+        UpdateSetupButtons(checking: false);
+    }
+
+    internal bool PythonChanged { get; private set; }
 
     private void LoadExample(object sender, RoutedEventArgs e)
     {
@@ -25,25 +34,63 @@ public partial class HelpWindow : Window
         DialogResult = true;
     }
 
-    private async void CheckSetup(object sender, RoutedEventArgs e)
+    private async void CheckSetup(object sender, RoutedEventArgs e) => await CheckPython();
+
+    private async void ChoosePython(object sender, RoutedEventArgs e)
     {
-        var button = (Button)sender;
-        button.IsEnabled = false;
+        if (!canChangePython) return;
+        var picker = new OpenFileDialog
+        {
+            Title = "Choose Python executable",
+            Filter = "Windows executable (*.exe)|*.exe"
+        };
+        if (picker.ShowDialog(this) == true) await CheckPython(picker.FileName);
+    }
+
+    private async void UseDefaultPython(object sender, RoutedEventArgs e)
+    {
+        if (canChangePython) await CheckPython(useDefault: true);
+    }
+
+    private async Task CheckPython(string? selected = null, bool useDefault = false)
+    {
+        UpdateSetupButtons(checking: true);
+        var change = "";
         string message;
         try
         {
-            message = await PythonRuntime.CheckSetup();
+            if (useDefault)
+            {
+                PythonRuntime.ClearPreference();
+                PythonChanged = true;
+                change = "Default Python restored. ";
+            }
+
+            message = await PythonRuntime.CheckSetup(selected);
+            if (selected is not null && IsLoaded)
+            {
+                PythonRuntime.SavePreference(selected);
+                PythonChanged = true;
+                change = "Python selection saved. ";
+            }
         }
-        catch (Exception error) when (error is InvalidOperationException or IOException or Win32Exception)
+        catch (Exception error) when (error is InvalidOperationException or IOException or UnauthorizedAccessException or Win32Exception)
         {
             message = error.Message;
         }
         finally
         {
-            button.IsEnabled = true;
+            UpdateSetupButtons(checking: false);
         }
 
-        if (IsLoaded) ShowMessage(message);
+        if (IsLoaded) ShowMessage(change + message);
+    }
+
+    private void UpdateSetupButtons(bool checking)
+    {
+        LoadExampleButton.IsEnabled = CheckSetupButton.IsEnabled = !checking;
+        ChoosePythonButton.IsEnabled = !checking && canChangePython;
+        UseDefaultPythonButton.IsEnabled = !checking && canChangePython && PythonRuntime.HasPreference;
     }
 
     private void OpenGuide(object sender, RoutedEventArgs e)
