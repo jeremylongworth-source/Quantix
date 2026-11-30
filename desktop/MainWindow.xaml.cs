@@ -13,8 +13,25 @@ namespace CalcBench.Desktop;
 
 public partial class MainWindow : Window
 {
-    private void ShowHelp(object sender, ExecutedRoutedEventArgs e) =>
-        new HelpWindow { Owner = this }.ShowDialog();
+    private async void ShowHelp(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (new HelpWindow { Owner = this }.ShowDialog() != true) return;
+        if (operationRunning)
+        {
+            Announce("Wait for the current operation to finish before loading the example.");
+            Status.Focus();
+            return;
+        }
+
+        if (MethodPicker.ItemsSource is null)
+        {
+            Announce("Check the Python setup and restart Quantix before loading the example.");
+            Status.Focus();
+            return;
+        }
+
+        await LoadJson(HelpWindow.ExamplePath, verify: false);
+    }
 
     private void FocusStatusOnF6(object sender, KeyEventArgs e)
     {
@@ -151,25 +168,27 @@ public partial class MainWindow : Window
     {
         var picker = new OpenFileDialog { Filter = "JSON files (*.json)|*.json",
             Title = verify ? "Open and verify a calculation record" : "Import a calculation request" };
-        if (picker.ShowDialog(this) != true) return;
-        await Execute(async () =>
-        {
-            Announce(verify ? "Verifying calculation record…" : "Calculating imported request…");
-            using var file = File.OpenRead(picker.FileName);
-            var limit = verify ? 1048576 : 65536;
-            if (file.Length > limit) throw new InvalidOperationException($"Choose a JSON file no larger than {limit} bytes.");
-            using var reader = new StreamReader(file, new UTF8Encoding(false, true), false);
-            var content = await reader.ReadToEndAsync();
-            if (!verify)
-            {
-                ShowRecord(await Engine.Run("calculate", content), populate: true, sourcePath: picker.FileName);
-                return;
-            }
-            await Engine.Run("verify", content);
-            using var document = JsonDocument.Parse(content);
-            ShowRecord(document.RootElement, populate: true, verified: true, sourcePath: picker.FileName);
-        });
+        if (picker.ShowDialog(this) == true) await LoadJson(picker.FileName, verify);
     }
+
+    private Task LoadJson(string path, bool verify) => Execute(async () =>
+    {
+        Announce(verify ? "Verifying calculation record…" : "Calculating imported request…");
+        using var file = File.OpenRead(path);
+        var limit = verify ? 1048576 : 65536;
+        if (file.Length > limit) throw new InvalidOperationException($"Choose a JSON file no larger than {limit} bytes.");
+        using var reader = new StreamReader(file, new UTF8Encoding(false, true), false);
+        var content = await reader.ReadToEndAsync();
+        if (!verify)
+        {
+            ShowRecord(await Engine.Run("calculate", content), populate: true,
+                sourcePath: path == HelpWindow.ExamplePath ? null : path);
+            return;
+        }
+        await Engine.Run("verify", content);
+        using var document = JsonDocument.Parse(content);
+        ShowRecord(document.RootElement, populate: true, verified: true, sourcePath: path);
+    });
 
     private void SaveRecord(object sender, RoutedEventArgs e)
     {
