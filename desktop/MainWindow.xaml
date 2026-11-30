@@ -35,6 +35,8 @@
                 <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="12,7" Margin="0,0,0,14">
                     <WrapPanel x:Name="Actions" IsEnabled="False">
                         <Button Content="_Import request" Click="ImportRequest"/>
+                        <Button Content="Import copied re_quest" Click="ImportCopiedRequest"
+                                AutomationProperties.HelpText="Open a JSON request whose file path you copied, for example from Flux."/>
                         <Button Content="_Open and verify record" Click="OpenRecord"/>
                         <Button x:Name="SaveButton" Content="_Save record" Click="SaveRecord" IsEnabled="False"/>
                     </WrapPanel>

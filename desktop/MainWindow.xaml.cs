@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -165,6 +166,40 @@ public partial class MainWindow : Window
 
     private async void ImportRequest(object sender, RoutedEventArgs e) => await OpenJson(false);
     private async void OpenRecord(object sender, RoutedEventArgs e) => await OpenJson(true);
+
+    private async void ImportCopiedRequest(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await ImportRequestPath(Clipboard.GetText());
+        }
+        catch (ExternalException)
+        {
+            Announce("Could not read the clipboard. Try again or choose Import request to browse for the file.");
+        }
+    }
+
+    private async Task ImportRequestPath(string copiedPath)
+    {
+        var path = copiedPath.Trim();
+        if (path.Length >= 2 && path[0] == '"' && path[^1] == '"')
+            path = path[1..^1];
+
+        if (path.Length > 32767 || path.IndexOfAny(['\r', '\n', '\0', '"']) >= 0 ||
+            !Path.IsPathFullyQualified(path) || !string.Equals(Path.GetExtension(path), ".json", StringComparison.OrdinalIgnoreCase))
+        {
+            Announce("Copy the full path to a JSON request. In Flux, choose Copy exported request path.");
+            return;
+        }
+
+        if (!File.Exists(path))
+        {
+            Announce("The copied request file is unavailable. Copy its current path or choose Import request.");
+            return;
+        }
+
+        await LoadJson(path, verify: false);
+    }
 
     private async Task OpenJson(bool verify)
     {
