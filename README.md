@@ -1,23 +1,31 @@
 # PMGate Quantix
 
-Run deterministic unit conversions, inventory reorder-point calculations, manufacturing yield and OEE, and simple finance calculations. Quantix saves replayable records with exact fractions, display values, and provenance.
+Run reproducible calculations and save records that can be replayed. Each record includes exact fractions, display values, and method provenance.
 
-## Windows desktop
+## Build and launch on Windows
 
-Build from the repository root with the .NET 10 SDK:
+Use the .NET 10 SDK to build. To run the desktop app, install the .NET 10
+Desktop Runtime and Python 3.11 or later. Set `CALCBENCH_PYTHON` to the full path
+of the Python executable if it is outside your PATH.
+
+From the repository root, run:
 
 ```powershell
 dotnet publish desktop/CalcBench.Desktop.csproj -c Release --self-contained false
 .\desktop\bin\Release\net10.0-windows\publish\CalcBench.Desktop.exe
 ```
 
-Keep the published folder together. The target machine needs the .NET 10
-Desktop Runtime and Python 3.11 or later. Set `CALCBENCH_PYTHON` if you need
-to select a specific Python executable.
+Keep the files in the published folder together.
 
-Choose **Import request** and open `examples/unit-conversion.json`. The result is 2000 g, exactly 2000/1. Choose **Save record**, then **Open and verify record** to replay it. For other calculations, choose a method and fill out the form.
+## Try the included example
 
-## Command line
+1. Choose **Import request** and select [the unit conversion request](examples/unit-conversion.json).
+2. Confirm the result is **2000 g**, with an exact value of **2000/1**.
+3. Choose **Save record**, then **Open and verify record** to replay the saved calculation.
+
+Use the method picker for unit conversion, reorder points, material yield, overall equipment effectiveness (OEE), simple return on investment, or constant-savings payback. Quantix can also import a request exported by [Flux](https://github.com/jeremylongworth-source/Flux).
+
+## Run from the command line
 
 ```powershell
 python -B calcbench.py methods
@@ -26,17 +34,16 @@ python -B calcbench.py calculate examples/unit-conversion.json
 
 Use `python -B calcbench.py verify RECORD.json` to replay a saved record.
 
-## Tests
+## Run the tests
 
-Run the tests that use synthetic inputs from a fresh checkout:
+This runs the local calculation tests and skips the archive-parity test.
 
 ```powershell
 $env:CALCBENCH_SMOKE_ONLY = "1"
 python -B -m unittest discover -s tests -v
 ```
 
-The public repository includes synthetic examples. The optional archive
-parity checks require separately supplied research fixtures.
+The commands above use the included source or synthetic data. Archive-backed test fixtures are maintained separately.
 
 ## License
 
