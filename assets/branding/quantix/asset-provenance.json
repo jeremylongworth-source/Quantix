@@ -1,0 +1,101 @@
+{
+  "identity_version": "1.0",
+  "concept": "B / Precision Q",
+  "concept_approval": "Owner approved in conversation, 2026-12-01",
+  "rights_status": "Concept approved; public redistribution and trademark clearance not established",
+  "design": "Original geometric vector artwork; Inter glyphs outlined; no font binaries distributed.",
+  "palette": {
+    "primary": "#0F766E",
+    "mint": "#99F6E4",
+    "off_white": "#F8FAFC",
+    "charcoal": "#0B0F14",
+    "ink": "#0F172A"
+  },
+  "files": [
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-horizontal-dark.png",
+      "bytes": 18785,
+      "sha256": "033f822cfeefaab0d8519f1ae1095f05ddc71e09d93ec26537676e927d750798"
+    },
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-horizontal-dark.svg",
+      "bytes": 3499,
+      "sha256": "c0d494335bb1cb28bdd12dc6e44c27020c23bedc0971dc2ca526155298b42529"
+    },
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-horizontal-light.png",
+      "bytes": 19349,
+      "sha256": "a9f58149494014ff0e56cc9c65b7c571309761843472074d12798f0deef8a2c6"
+    },
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-horizontal-light.svg",
+      "bytes": 3499,
+      "sha256": "1113a211e7effce65688d1b027b964763c0209f9cf822ae77e1bfa7d3539913b"
+    },
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-stacked-dark.png",
+      "bytes": 21679,
+      "sha256": "754feff9552b7d050318211c1bd18823652704cda1f2fc27637567421db6702d"
+    },
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-stacked-dark.svg",
+      "bytes": 3498,
+      "sha256": "297465464739c82fd73779a49ce85dd3920958aeae179888c3eaf7d3c3ad684b"
+    },
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-stacked-light.png",
+      "bytes": 22318,
+      "sha256": "16f5d4792137cb112ec2ba1fa9e1546831bfe5338a89462479e016cb7c3cc603"
+    },
+    {
+      "repository_path": "assets/branding/quantix/lockups/quantix-stacked-light.svg",
+      "bytes": 3498,
+      "sha256": "9b1bdf3e20b73a3b9ae36bdda98eb1bf74d319634f7754d642e09159a04ebd4c"
+    },
+    {
+      "repository_path": "assets/branding/quantix/marks/quantix-mono-dark.svg",
+      "bytes": 417,
+      "sha256": "986d8ed77a6ba8e4af98fa02f46233b4ef89e14edabcbc559e62c344d5fd34a1"
+    },
+    {
+      "repository_path": "assets/branding/quantix/marks/quantix-mono-light.svg",
+      "bytes": 418,
+      "sha256": "dcec2d0653b2dec738ca49ad278e9eb75df0a397d36806203821e159840b8e21"
+    },
+    {
+      "repository_path": "assets/branding/quantix/marks/quantix-symbol.svg",
+      "bytes": 450,
+      "sha256": "8f59dd70a1ba527a07aca2f4b9fa9835aadccc4932f25470dec0f75094ea4121"
+    },
+    {
+      "repository_path": "assets/branding/quantix/promotion/quantix-readme-1280x320.png",
+      "bytes": 46777,
+      "sha256": "e9bd11b36003248e213338b20e7c33d13c6eee30a98f04f261db50c841a68ac7"
+    },
+    {
+      "repository_path": "assets/branding/quantix/promotion/quantix-readme-1280x320.svg",
+      "bytes": 26208,
+      "sha256": "fb00de54f80589cff8eb76a485a1830edac4eb07d21ba7e58d3de10f4649fa23"
+    },
+    {
+      "repository_path": "assets/branding/quantix/promotion/quantix-social-1280x640.png",
+      "bytes": 79029,
+      "sha256": "7eb82025d9181d4ee95683d5ae91c840370ef24333c20fe1d25f046c7b880a73"
+    },
+    {
+      "repository_path": "assets/branding/quantix/promotion/quantix-social-1280x640.svg",
+      "bytes": 39243,
+      "sha256": "185ac81ca4866d3487c854b4bd79ab3cfb6b59ced58fd0602e9c1cac48d6ecaa"
+    },
+    {
+      "repository_path": "desktop/Assets/quantix-64.png",
+      "bytes": 1458,
+      "sha256": "aa7c4f74583b232683ccd4098a101271b23120b608043a38c7d5094db28491ca"
+    },
+    {
+      "repository_path": "desktop/Assets/quantix.ico",
+      "bytes": 12953,
+      "sha256": "7b75bd1f6580c2746b795daaa0e4f62d71227c0766873973ed8e7b49a2072c1c"
+    }
+  ]
+}

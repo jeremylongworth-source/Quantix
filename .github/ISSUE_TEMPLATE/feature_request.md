@@ -7,6 +7,10 @@ about: Propose an improvement to PMGate Quantix
 
 ## Proposed behavior
 
+## Calculation methodology or source references, if applicable
+
 ## Alternatives and tradeoffs
 
 ## Acceptance criteria
+
+## Compatibility implications

@@ -9,6 +9,9 @@ about: Report a reproducible issue in PMGate Quantix
 
 ## Version, operating system and runtime
 
-## Sanitized sample and relevant output
+## Calculation method and method version
 
-Do not include credentials, confidential data or vulnerability details. Follow the security policy for private reporting.
+## Sanitized request, expected result and actual result
+
+Do not include credentials, confidential calculations or vulnerability
+details. Follow the security policy for private reporting.
