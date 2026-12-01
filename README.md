@@ -66,3 +66,17 @@ The commands above use the included source or synthetic data. Archive-backed tes
 ## License
 
 [MIT](LICENSE)
+
+## Project and community
+
+PMGate Quantix is part of the [PMGate ecosystem](https://pmgate.ai/). The documented desktop workflow targets Windows; other platform support is not claimed here. See the installation and testing instructions above for prerequisites and verification.
+
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
+- [Report an issue](https://github.com/jeremylongworth-source/Quantix/issues)
+
+## Support development
+
+If PMGate Quantix is useful to you, consider [sponsoring development on GitHub](https://github.com/sponsors/jeremylongworth-source).
