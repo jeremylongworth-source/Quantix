@@ -1,6 +1,91 @@
 # PMGate Quantix
 
+![PMGate Quantix. Calculations you can reproduce. Exact results, explicit methods and verifiable records.](assets/branding/quantix/promotion/quantix-readme-1280x320.png)
+
 Run reproducible calculations and save records that can be replayed. Each record includes exact fractions, display values, and method provenance.
+
+## Application overview
+
+PMGate Quantix is an open-source desktop application for
+reproducible calculations, transparent methodology and
+verifiable calculation records.
+
+**Windows | Python 3.11+ | .NET 10 | MIT License**
+
+![Quantix displaying a verified unit conversion with exact results, method version, source reference and record SHA-256.](assets/branding/quantix/screenshots/01-verified-unit-conversion.png)
+
+## Core capabilities
+
+- Perform calculations using exact rational arithmetic.
+- Preserve original inputs, normalized values and results.
+- Record calculation method versions and source references.
+- Save and replay deterministic calculation records.
+- Detect modified records and reject verification mismatches.
+- Preserve diagnostic records for invalid calculations.
+- Import validated inventory calculation requests from PMGate Flux.
+- Verify supported historical calculation method versions.
+
+## Supported calculation methods
+
+| Method | Application |
+|---|---|
+| Unit conversion | Compatible measurement quantities and temperature conversions |
+| Inventory reorder point | Lead-time demand and safety stock |
+| Material yield | Manufacturing mass yield |
+| Overall equipment effectiveness (OEE) | Availability, performance and quality |
+| Simple return on investment (ROI) | Undiscounted investment return |
+| Constant-savings payback | Investment recovery period |
+
+See the [Calculation Methodology](docs/calculation-methodology.md)
+for formulas, numerical policies, source references, method
+versions, assumptions and limitations.
+
+## Application workflow
+
+1. **Select or import:** Choose a method or import a calculation request.
+2. **Calculate:** Produce exact and displayed results with provenance.
+3. **Save:** Preserve the calculation as a structured JSON record.
+4. **Verify:** Replay the saved record and detect inconsistencies.
+
+## PMGate ecosystem integration
+
+Quantix operates independently and supports calculation request
+handoffs from [PMGate Flux](https://github.com/jeremylongworth-source/Flux).
+
+Flux maps and validates source data, separates quarantined records
+and exports accepted inventory calculation requests.
+
+Quantix imports those requests, performs the calculation and
+produces a reproducible record.
+
+![Quantix calculating a 17-item inventory reorder point from a Flux request.](assets/branding/quantix/screenshots/02-flux-reorder-point.png)
+
+Calculation records and their associated lineage artifacts can
+be retained together for evidence preparation and review.
+
+## Application screenshots
+
+- [Verified unit conversion](assets/branding/quantix/screenshots/01-verified-unit-conversion.png)
+- [Flux inventory reorder point](assets/branding/quantix/screenshots/02-flux-reorder-point.png)
+- [Material yield](assets/branding/quantix/screenshots/03-material-yield.png)
+- [Overall equipment effectiveness](assets/branding/quantix/screenshots/04-overall-equipment-effectiveness.png)
+- [Modified record rejection](assets/branding/quantix/screenshots/05-modified-record-rejection.png)
+- [Verified invalid calculation](assets/branding/quantix/screenshots/06-verified-invalid-calculation.png)
+
+## Verification and compatibility
+
+New desktop unit conversions default to method version
+`1.0.1-draft`, with updated NIST conversion provenance.
+Historical version `1.0.0-draft` requests and records remain
+supported.
+
+The bundled unit conversion example uses the historical
+method version and demonstrates continued compatibility.
+
+Successful record verification establishes reproducibility
+under the supported calculation implementation. It does not
+establish factual input accuracy, author identity, source
+authenticity or authorization to execute operational decisions.
 
 ## Run from a Windows ZIP
 
@@ -66,3 +151,19 @@ The commands above use the included source or synthetic data. Archive-backed tes
 ## License
 
 [MIT](LICENSE)
+
+## Project and community
+
+PMGate Quantix is part of the [PMGate ecosystem](https://pmgate.ai/).
+The documented desktop workflow targets Windows.
+
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
+- [Report an issue](https://github.com/jeremylongworth-source/Quantix/issues)
+
+## Support development
+
+If PMGate Quantix is useful to you, consider
+[sponsoring development on GitHub](https://github.com/sponsors/jeremylongworth-source).

@@ -208,23 +208,45 @@ public partial class MainWindow : Window
         if (picker.ShowDialog(this) == true) await LoadJson(picker.FileName, verify);
     }
 
+    private void ClearRecord(string message)
+    {
+        savedRecord = null;
+        recordedRequest = null;
+        recordFolder = null;
+        SaveButton.IsEnabled = false;
+        ResultState.Text = "";
+        Result.Text = message;
+    }
+
     private Task LoadJson(string path, bool verify) => Execute(async () =>
     {
-        Announce(verify ? "Verifying calculation record…" : "Calculating imported request…");
-        using var file = File.OpenRead(path);
-        var limit = verify ? 1048576 : 65536;
-        if (file.Length > limit) throw new InvalidOperationException($"Choose a JSON file no larger than {limit} bytes.");
-        using var reader = new StreamReader(file, new UTF8Encoding(false, true), false);
-        var content = await reader.ReadToEndAsync();
-        if (!verify)
+        if (verify)
+            ClearRecord("Verifying calculation record...");
+
+        Announce(verify ? "Verifying calculation record..." : "Calculating imported request...");
+
+        try
         {
-            ShowRecord(await Engine.Run("calculate", content), populate: true,
-                sourcePath: path == HelpWindow.ExamplePath ? null : path);
-            return;
+            using var file = File.OpenRead(path);
+            var limit = verify ? 1048576 : 65536;
+            if (file.Length > limit) throw new InvalidOperationException($"Choose a JSON file no larger than {limit} bytes.");
+            using var reader = new StreamReader(file, new UTF8Encoding(false, true), false);
+            var content = await reader.ReadToEndAsync();
+            if (!verify)
+            {
+                ShowRecord(await Engine.Run("calculate", content), populate: true,
+                    sourcePath: path == HelpWindow.ExamplePath ? null : path);
+                return;
+            }
+            await Engine.Run("verify", content);
+            using var document = JsonDocument.Parse(content);
+            ShowRecord(document.RootElement, populate: true, verified: true, sourcePath: path);
         }
-        await Engine.Run("verify", content);
-        using var document = JsonDocument.Parse(content);
-        ShowRecord(document.RootElement, populate: true, verified: true, sourcePath: path);
+        catch (Exception error) when (verify)
+        {
+            ClearRecord($"Record verification failed.\nNo record loaded.\n\n{error.Message}");
+            Announce($"Record verification failed. {error.Message}");
+        }
     });
 
     private void SaveRecord(object sender, RoutedEventArgs e)

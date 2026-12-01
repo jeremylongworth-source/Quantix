@@ -11,6 +11,8 @@ import sys
 
 SCHEMA = "0.2.0"
 VERSION = "1.0.0-draft"
+CONVERT_VERSION = "1.0.1-draft"
+CONVERT_SOURCE = "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
 POLICY = "rational-12dp-v1"
 DECIMAL = r"^-?(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,9})?$"
 TOKEN = r"^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,79}$"
@@ -91,24 +93,36 @@ def field_spec(kind):
                                          "currency": "^[A-Z]{3}$"}[kind]}
 
 
-def method_descriptor(method):
+def method_descriptor(method, version=None):
     fields, source = METHODS[method]
-    return {"method": method, "version": VERSION, "numeric_policy": POLICY,
+
+    if version is None:
+        version = CONVERT_VERSION if method == CONVERT else VERSION
+
+    if method == CONVERT and version == CONVERT_VERSION:
+        source = CONVERT_SOURCE
+    elif version != VERSION:
+        raise ValueError("UNSUPPORTED_VERSION")
+
+    return {"method": method, "version": version, "numeric_policy": POLICY,
             "fields": {key: field_spec(kind) for key, kind in fields.items()}, "source": source}
 
 
 def calculate(request):
     if not isinstance(request, dict) or set(request) != {"schema_version", "method", "method_version", "inputs"}:
         raise ValueError("INVALID_REQUEST")
-    if request["schema_version"] != SCHEMA or request["method_version"] != VERSION:
+    version = request["method_version"]
+    if request["schema_version"] != SCHEMA or version not in (VERSION, CONVERT_VERSION):
         raise ValueError("UNSUPPORTED_VERSION")
     method, inputs = request["method"], request["inputs"]
     if not isinstance(method, str) or method not in METHODS:
         raise ValueError("UNSUPPORTED_METHOD")
+    if method != CONVERT and version != VERSION:
+        raise ValueError("UNSUPPORTED_VERSION")
     fields, _ = METHODS[method]
     if not isinstance(inputs, dict) or set(fields) != set(inputs):
         raise ValueError("INVALID_INPUT_FIELDS")
-    descriptor = method_descriptor(method)
+    descriptor = method_descriptor(method, version)
     numbers = {}
     for key, spec in descriptor["fields"].items():
         value = inputs[key]
@@ -209,7 +223,7 @@ def calculate(request):
                 status, diagnostics = "qualified", ["DEMAND_REPRESENTATIVENESS"]
     except ArithmeticError as error:
         status, diagnostics = "invalid", [str(error)]
-    calculation = {"method": method, "method_version": VERSION, "method_digest": digest(descriptor),
+    calculation = {"method": method, "method_version": version, "method_digest": digest(descriptor),
                    "numeric_policy": POLICY, "normalized_inputs": normalized, "status": status,
                    "results": results, "diagnostics": diagnostics, "source_refs": [descriptor["source"]],
                    "execution_allowed": False}

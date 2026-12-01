@@ -1,0 +1,215 @@
+name: Quantix CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-smoke:
+    name: Windows / Python ${{ matrix.python-version }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    env:
+      CALCBENCH_SMOKE_ONLY: "1"
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Confirm Python version
+        run: python --version
+
+      - name: Run calculation regression tests
+        shell: pwsh
+        run: |
+          python -B -m unittest discover -s tests -v
+
+  desktop-build:
+    name: Windows / .NET 10 desktop
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Configure .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Select .NET 10 SDK
+        shell: pwsh
+        run: |
+          $installed = dotnet --list-sdks
+          $sdk = $installed |
+            Where-Object { $_ -match '^10[.]0[.][0-9]+ [[]' } |
+            Select-Object -Last 1
+
+          if (-not $sdk) {
+            throw ".NET 10 SDK not found"
+          }
+
+          $version = ($sdk -split ' ')[0]
+
+          @{
+            sdk = @{
+              version = $version
+              rollForward = "disable"
+            }
+          } | ConvertTo-Json -Depth 3 |
+            Set-Content global.json -Encoding utf8
+
+          dotnet --version
+
+      - name: Restore desktop dependencies
+        run: dotnet restore desktop/CalcBench.Desktop.csproj
+
+      - name: Publish desktop application
+        run: >
+          dotnet publish desktop/CalcBench.Desktop.csproj
+          -c Release
+          --self-contained false
+          --no-restore
+          -o publish
+
+      - name: Validate published application
+        shell: pwsh
+        run: |
+          $required = @(
+            "publish/CalcBench.Desktop.exe",
+            "publish/CalcBench.Desktop.dll",
+            "publish/CalcBench.Desktop.deps.json",
+            "publish/CalcBench.Desktop.runtimeconfig.json",
+            "publish/calcbench.py",
+            "publish/examples/unit-conversion.json"
+          )
+
+          foreach ($file in $required) {
+            if (-not (Test-Path $file -PathType Leaf)) {
+              throw "Missing published file: $file"
+            }
+            Write-Host "VERIFIED: $file"
+          }
+
+          foreach ($file in @(
+            "calcbench.py",
+            "examples/unit-conversion.json"
+          )) {
+            $source = (Get-FileHash $file -Algorithm SHA256).Hash
+            $published = (
+              Get-FileHash "publish/$file" -Algorithm SHA256
+            ).Hash
+
+            if ($source -ne $published) {
+              throw "Published file differs from source: $file"
+            }
+
+            Write-Host "HASH MATCH: $file"
+          }
+
+      - name: Validate published method catalog
+        shell: pwsh
+        run: |
+          $output = python -B publish/calcbench.py methods
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Published method catalog failed"
+          }
+
+          $catalog = $output | ConvertFrom-Json
+
+          $expected = @{
+            "units.convert" = "1.0.1-draft"
+            "inventory.reorder-point.simple" = "1.0.0-draft"
+            "manufacturing.material-yield.simple" = "1.0.0-draft"
+            "manufacturing.oee.standard-components" = "1.0.0-draft"
+            "finance.roi.simple" = "1.0.0-draft"
+            "finance.payback.constant-savings" = "1.0.0-draft"
+          }
+
+          if ($catalog.schema_version -ne "0.2.0" -or
+              $catalog.methods.Count -ne $expected.Count) {
+            throw "Unexpected method catalog structure"
+          }
+
+          $seen = @{}
+
+          foreach ($method in $catalog.methods) {
+            if (-not $expected.ContainsKey($method.method) -or
+                $seen.ContainsKey($method.method) -or
+                $method.version -cne $expected[$method.method]) {
+              throw "Unexpected method or version"
+            }
+
+            $seen[$method.method] = $true
+            Write-Host "VERIFIED: $($method.method) $($method.version)"
+          }
+
+      - name: Validate published calculation and replay
+        shell: pwsh
+        run: |
+          $output = python -B publish/calcbench.py calculate publish/examples/unit-conversion.json
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Published calculation failed"
+          }
+
+          $record = $output | ConvertFrom-Json
+          $result = $record.calculation.results.converted
+
+          if ($record.calculation.status -ne "success" -or
+              $record.calculation.method_version -cne "1.0.0-draft" -or
+              $result.display_decimal -cne "2000" -or
+              $result.unit -cne "g" -or
+              $result.exact.n -cne "2000" -or
+              $result.exact.d -cne "1" -or
+              $record.record_sha256 -cne "c4f9afdc71359aa4634dcee00fa49bfd70a42eeda9616e47db2ce60e52744db2") {
+            throw "Published legacy calculation mismatch"
+          }
+
+          $recordPath = Join-Path $env:RUNNER_TEMP "quantix-record.json"
+
+          $output | Set-Content -LiteralPath $recordPath -Encoding utf8NoBOM
+
+          $verified = python -B publish/calcbench.py verify "$recordPath"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Published record replay failed"
+          }
+
+          $verification = $verified | ConvertFrom-Json
+
+          if ($verification.status -ne "matched" -or
+              $verification.calculation_status -ne "success" -or
+              $verification.record_sha256 -cne $record.record_sha256) {
+            throw "Published record verification mismatch"
+          }
+
+          Write-Host "PASS: Published calculation and legacy replay"

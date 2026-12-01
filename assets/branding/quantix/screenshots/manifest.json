@@ -1,0 +1,74 @@
+{
+  "product": "PMGate Quantix",
+  "capture_date": "2026-12-01",
+  "status": "owner review required; public redistribution not yet approved",
+  "provenance": "Owner-provided desktop acceptance screenshots; synthetic inputs. PNG conversion of decoded WebP pixels only, without cropping, overlays, retouching or redaction. Captures span multiple local development builds; exact build commit not assigned.",
+  "screenshots": [
+    {
+      "file": "01-verified-unit-conversion.png",
+      "description": "Verified unit conversion: 2000 g, exact 2000/1; method 1.0.1-draft.",
+      "acceptance_step": "Step 9G",
+      "capture_phase": "After provenance correction",
+      "source_attachment": "a(20261201-210417).webp",
+      "source_sha256": "c9c7ef7e183d2a8134f3e99bff35fa3b8fd5ac9983b87973fe378e8b2e96ab71",
+      "sha256": "14db220a61b326c2f60d5290f4e672721d0bb6f5a5c9b2de49ddb52d223ff244",
+      "width": 1940,
+      "height": 1354
+    },
+    {
+      "file": "02-flux-reorder-point.png",
+      "description": "Imported Flux inventory request: reorder point 17 items, exact 17/1; method 1.0.0-draft.",
+      "acceptance_step": "Step 9I",
+      "capture_phase": "After provenance correction",
+      "source_attachment": "a(20261201-210636).webp",
+      "source_sha256": "e8c63a2baad4d8eea8a0e67bbd0f64ab716f3c3d42c69b707c8f959c8cd19a0a",
+      "sha256": "02510b1cf87a675d2a0ebe6a2087cb5cf8ec15d3cb73adf3c1af92a389246d35",
+      "width": 1940,
+      "height": 1354
+    },
+    {
+      "file": "03-material-yield.png",
+      "description": "Material yield: 0.8 ratio, exact 4/5; method 1.0.0-draft.",
+      "acceptance_step": "Step 7G",
+      "capture_phase": "Initial branded build",
+      "source_attachment": "a(20261201-200237).webp",
+      "source_sha256": "9125fcd118544e02cdacee654887cb450b1b3009c234e3ec5616c37ea1acaaa5",
+      "sha256": "92f8570aa2021e4a1259b87e01b6bfe307c7c6aa4cdff8c584c7d546c281cfc3",
+      "width": 1940,
+      "height": 1354
+    },
+    {
+      "file": "04-overall-equipment-effectiveness.png",
+      "description": "OEE: 0.8379 ratio, exact 8379/10000; method 1.0.0-draft.",
+      "acceptance_step": "Step 7H",
+      "capture_phase": "Initial branded build",
+      "source_attachment": "a(20261201-200553).webp",
+      "source_sha256": "3c5313229b034fe2727d1233498944f83d13af4f423797ea89366a173fe8e019",
+      "sha256": "a136ba6dce3e03b9021d09c1cbf3468ad7447cf9d20cd3d167c988274d23c621",
+      "width": 1940,
+      "height": 1354
+    },
+    {
+      "file": "05-modified-record-rejection.png",
+      "description": "Modified record rejected; stale result cleared; Save record disabled.",
+      "acceptance_step": "Step 8D",
+      "capture_phase": "After desktop verification correction, before provenance correction",
+      "source_attachment": "b(1).webp",
+      "source_sha256": "04825756c9d72236e581151a436fad70a40059dac287db7f80dc50f43a8b0b48",
+      "sha256": "12ffbfadaac2a1793c9f0704e75bf445a13d7d3460dc71730563d1455a924f9d",
+      "width": 1940,
+      "height": 1354
+    },
+    {
+      "file": "06-verified-invalid-calculation.png",
+      "description": "Invalid mass calculation record verified; INVALID_MASS retained.",
+      "acceptance_step": "Step 8G",
+      "capture_phase": "After desktop verification correction, before provenance correction",
+      "source_attachment": "a(20261201-204554).webp",
+      "source_sha256": "67c7c114bb60d3b85f5eceb97b693ba358b790ae0fd419e3a725269b18504e12",
+      "sha256": "ea5b17981b0d027d75a42c53f42ae55329254957c3cd7ea924e58dcd19d4c993",
+      "width": 1940,
+      "height": 1354
+    }
+  ]
+}
