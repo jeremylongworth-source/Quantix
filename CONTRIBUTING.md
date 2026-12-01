@@ -20,6 +20,11 @@ python -B -m unittest discover -s tests -v
 Archive-backed parity fixtures are maintained separately.
 Do not describe the smoke suite as complete archive validation.
 
+Verify exact values, rounding, invalid inputs, method provenance
+and saved-record replay. Add regression tests where appropriate.
+Do not use confidential production data in tests or examples.
+Document user-facing changes and compatibility implications.
+
 ## Calculation methodology
 
 Review [Calculation Methodology](docs/calculation-methodology.md)

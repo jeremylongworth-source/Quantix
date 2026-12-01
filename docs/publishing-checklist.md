@@ -1,7 +1,17 @@
 # PMGate Quantix publishing record
 
 Baseline assessment: 2026-12-01.
-Previous inspected commit: 5eee1a4.
+Previous branding sprint baseline: 5eee1a4.
+
+Repository publishing history:
+
+- Earlier governance assessment baseline:
+  4b009d9490d420a3e778b8d8abfc11d562ba1647.
+- Central GitHub funding configuration introduced in 4b009d9.
+- Repository publishing standard integrated into main in df8923a.
+- Original authorized branding candidate: 2f63061.
+- Incoming governance changes reconciled without changing the
+  accepted application, calculation contracts or branding assets.
 
 This is a preparation record, not release authorization.
 
@@ -95,3 +105,26 @@ The reviewed publication inventory contains 45 affected files.
 
 This authorization does not establish a new binary release,
 formal accessibility certification or independent archive parity.
+
+## Additional inherited publishing requirements
+
+The earlier repository publishing assessment confirmed the public
+repository, existing MIT license, Windows documentation and central
+GitHub funding configuration.
+
+The following requirements remain applicable:
+
+- [ ] Review applicable third-party notices for the intended release.
+- [ ] Confirm maintainer and ongoing support ownership.
+- [ ] Verify fresh-install behavior on supported platforms.
+- [ ] Review dependency, security, privacy and accessibility risks.
+- [ ] Review release distribution and rollback requirements.
+- [ ] Confirm launch communications and final release decision.
+
+No GitHub Releases were present during the earlier baseline
+assessment. This does not establish whether builds were
+distributed elsewhere.
+
+The documentation-only reconciliation does not alter the
+owner-approved application functionality or asset contents.
+Final integration review and successful CI remain mandatory.

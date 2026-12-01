@@ -42,3 +42,10 @@ input accuracy.
 
 Use only systems and data you are authorized to test.
 Never attach confidential production calculations to public issues.
+
+Check exact fractions, display values, provenance and replay results.
+A reproducible calculation does not establish that its method or
+inputs are appropriate for a business decision.
+
+Once a private reporting channel is established, a security report
+should include a sanitized reproduction, impact and affected version.
